@@ -17,7 +17,7 @@ RUN apk add --no-cache \
 
 ARG VDI_LIB_GIT_COMMIT_SHA=24900d434a919c6c736deed0cdfc6b105f1ad899
 RUN git clone https://github.com/VEuPathDB/vdi-lib-plugin-rnaseq.git \
-  && cd lib-vdi-plugin-rnaseq \
+  && cd vdi-lib-plugin-rnaseq \
   && git checkout $VDI_LIB_GIT_COMMIT_SHA \
   && mkdir -p /opt/veupathdb/lib/perl /opt/veupathdb/bin \
   && cp lib/perl/BigWigUtils.pm /opt/veupathdb/lib/perl \
