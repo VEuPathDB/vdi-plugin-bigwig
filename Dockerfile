@@ -15,6 +15,14 @@ RUN apk add --no-cache \
   && echo ${TZ} > /etc/timezone \
   && pip install --break-system-packages pybigwig
 
+# DBI UTILS
+ARG LIB_DBI_UTILS_VERSION=1.1.1
+RUN mkdir -p /opt/veupathdb/lib/perl \
+  && cd /opt/veupathdb/lib/perl \
+  && wget -q https://github.com/VEuPathDB/lib-perl-dbi-utils/releases/download/v${LIB_DBI_UTILS_VERSION}/dbi-utils-v${LIB_DBI_UTILS_VERSION}.zip -O utils.zip \
+  && unzip utils.zip \
+  && rm utils.zip
+
 ARG VDI_LIB_GIT_COMMIT_SHA=24900d434a919c6c736deed0cdfc6b105f1ad899
 RUN git clone https://github.com/VEuPathDB/vdi-lib-plugin-rnaseq.git \
   && cd vdi-lib-plugin-rnaseq \
